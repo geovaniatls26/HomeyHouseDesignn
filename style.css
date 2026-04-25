@@ -1,0 +1,188 @@
+body {
+    margin: 0;
+    font-family: "Playfair Display", "Times New Roman", serif;
+    background: #f5efe6;
+    color: #4b3f36;
+    text-align: center;
+}
+
+.welcome, .main, .slide {
+    position: relative;
+}
+
+/* Background logo transparan */
+.welcome::before,
+.main::before,
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("logo.png") center;
+    background-size: cover;
+    opacity: 0.15; /* ini yang atur transparansi */
+}
+
+/* Supaya isi tetap di atas */
+.welcome *, .main *, .slide * {
+    position: relative;
+}
+
+/* Sembunyikan radio */
+input {
+    display: none;
+}
+
+/* ================= WELCOME ================= */
+.welcome {
+     height: 100vh;
+    background: #eaddcf;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* tengah vertikal */
+    align-items: center;     /* tengah horizontal */
+
+    text-align: center;
+}
+
+.judul-latin {
+    font-style: italic;
+    letter-spacing: 3px;
+    color: #6b5e53;
+}
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    border: 1px solid #4b3f36;
+    cursor: pointer;
+}
+
+/* ================= MAIN ================= */
+.main {
+    display: none;
+    padding: 20px;
+}
+
+/* Pindah dari welcome ke main */
+#main:checked ~ .main {
+    display: block;
+}
+
+#main:checked ~ .welcome {
+    display: none;
+}
+
+/* ================= MENU ================= */
+label {
+    margin: 10px;
+    cursor: pointer;
+}
+
+/* ================= ISI ================= */
+.isi {
+    display: none;
+    margin-top: 20px;
+}
+
+/* Tampilkan sesuai pilihan */
+#tentang:checked ~ .tentang { display: block; }
+#p1:checked ~ .p1 { display: block; }
+#p2:checked ~ .p2 { display: block; }
+#p3:checked ~ .p3 { display: block; }
+#p4:checked ~ .p4 { display: block; }
+#p5:checked ~ .p5 { display: block; }
+#kontak:checked ~ .kontak { display: block; }
+
+/* ================= FOTO DESIGNER ================= */
+.foto-box {
+    width: 150px;
+    padding: 10px;
+    border: 2px solid #cbbfb3;
+    border-radius: 10px;
+    background: #fffaf5;
+}
+
+/* ================= GAMBAR ================= */
+img {
+    width: 80%;
+    max-width: 300px;
+}
+
+/* ================= WA ================= */
+.wa-icon {
+    width: 50px;
+}
+
+/* ================= GMAIL ================= */
+.gmail-icon {
+	width: 50px;
+}
+
+/* ================= INSTAGRAM ================= */
+.instagram-icon {
+	width: 50px;
+}
+
+/* ================= TEKS ================= */
+h1 {
+    letter-spacing: 3px;
+    color: #6b5e53;
+}
+
+h2 {
+    border-bottom: 1px solid #cbbfb3;
+    display: inline-block;
+}
+
+p {
+    font-style: italic;
+    color: #7a6a5f;
+}
+
+/* Animasi teks slide + fade */
+@keyframes textSlide {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* dari bawah */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Terapkan ke teks */
+h1 {animation: textSlide 1s ease;}
+
+h2 {animation: textSlide 1.2s ease;}
+
+p {animation: textSlide 1.4s ease;}
+
+/* Link juga biar ikut halus */
+label, a {animation: textSlide 1.6s ease;}
+
+/* Tombol kembali ke welcome */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #4b3f36;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+    h1 {font-size: 24px;}
+
+    h2 {font-size: 20px;}
+
+    p {font-size: 14px;}
+}
